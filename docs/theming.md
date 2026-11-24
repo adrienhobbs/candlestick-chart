@@ -34,6 +34,7 @@ export interface ChartTheme {
   background: string;          // pane background
   textColor: string;           // axis tick + label text
   fontFamily?: string;         // axis/crosshair label font (optional)
+  fontSize?: number;           // axis/crosshair label size in px (optional; default 12)
   gridColor: string;           // grid lines
   axisBorderColor: string;     // price/time axis border line
   crosshairColor: string;      // crosshair lines (also the bar-selection dot)

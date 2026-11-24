@@ -35,6 +35,7 @@ export function buildBaseChartLayoutOptions(theme: ChartTheme): DeepPartial<Char
       background: { type: ColorType.Solid, color: theme.background },
       textColor: theme.textColor,
       ...(theme.fontFamily ? { fontFamily: theme.fontFamily } : {}),
+      ...(theme.fontSize ? { fontSize: theme.fontSize } : {}),
       panes: {
         enableResize: true,
         separatorColor: theme.paneSeparatorColor,

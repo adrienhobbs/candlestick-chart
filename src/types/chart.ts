@@ -188,6 +188,12 @@ export interface ChartTheme {
   textColor: string;
   /** Optional font family for axis/crosshair labels. */
   fontFamily?: string;
+  /**
+   * Optional font size (px) for the price and time axis labels and the crosshair
+   * labels. Smaller text also narrows the price axis. Omit for the
+   * lightweight-charts default (12).
+   */
+  fontSize?: number;
   /** Grid lines. */
   gridColor: string;
   /** Price/time axis border line. */
