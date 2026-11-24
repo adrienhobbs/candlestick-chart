@@ -9,8 +9,14 @@ Status legend: **▶ Next** · **◷ Deferred** · **○ Backlog**
 
 ---
 
-## ✅ Shipped (0.9.3)
+## ✅ Shipped (0.9.4)
 
+- **Dialogs fit small screens.** The indicator browser, indicator settings and line settings
+  dialogs keep a margin around the card, cap it to the viewport with the body scrolling
+  between a fixed header and footer, and tighten their padding below `sm`. The indicator
+  list's Add button, revealed on hover, is always shown on touch screens.
+
+## ✅ Shipped (0.9.3)
 - **Axis label size.** `ChartTheme.fontSize?: number` sets the price and time axis labels and
   the crosshair labels (lightweight-charts' `layout.fontSize`; omitted keeps the 12px
   default). Smaller text also narrows the price axis, which matters on phones.
