@@ -53,13 +53,13 @@ export default function IndicatorBrowser({
   };
 
   return (
-    <div className="fixed inset-0 bg-[var(--ck-overlay,rgba(0,0,0,0.5))] flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-[var(--ck-overlay,rgba(0,0,0,0.5))] flex items-center justify-center z-50 p-4 sm:p-6">
       <div
-        className="bg-[var(--ck-surface,#1e293b)] rounded-[var(--ck-radius,0.5rem)] shadow-xl w-full max-w-3xl max-h-[80vh] flex flex-col"
+        className="bg-[var(--ck-surface,#1e293b)] rounded-[var(--ck-radius,0.5rem)] shadow-xl w-full max-w-3xl max-h-[calc(100dvh-2rem)] sm:max-h-[80vh] flex flex-col overflow-hidden"
         style={{ fontFamily: 'var(--ck-font, inherit)' }}
       >
-        <div className="flex items-center justify-between p-4 border-b border-[var(--ck-border,#334155)]">
-          <h2 className="text-lg font-semibold text-[var(--ck-text,#f1f5f9)]">Add Indicator</h2>
+        <div className="flex items-center justify-between p-3 sm:p-4 border-b border-[var(--ck-border,#334155)]">
+          <h2 className="text-base sm:text-lg font-semibold text-[var(--ck-text,#f1f5f9)]">Add Indicator</h2>
           <button
             onClick={onClose}
             className="text-[var(--ck-text-muted,#94a3b8)] hover:text-[var(--ck-text,#f1f5f9)] transition"
@@ -68,7 +68,7 @@ export default function IndicatorBrowser({
           </button>
         </div>
 
-        <div className="p-4 border-b border-[var(--ck-border,#334155)]">
+        <div className="p-3 sm:p-4 border-b border-[var(--ck-border,#334155)]">
           <div className="relative">
             <Search
               className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ck-text-muted,#94a3b8)]"
@@ -100,7 +100,7 @@ export default function IndicatorBrowser({
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4">
           {filteredIndicators.length === 0 ? (
             <div className="text-center py-12 text-[var(--ck-text-muted,#94a3b8)]">
               <p>No indicators found</p>
@@ -151,10 +151,10 @@ function IndicatorCard({ indicator, onAdd }: IndicatorCardProps) {
   };
 
   return (
-    <div className="bg-[var(--ck-surface-2,#334155)] rounded-[var(--ck-radius,0.5rem)] p-4 hover:bg-[var(--ck-surface-hover,#475569)] transition group">
+    <div className="bg-[var(--ck-surface-2,#334155)] rounded-[var(--ck-radius,0.5rem)] p-3 sm:p-4 hover:bg-[var(--ck-surface-hover,#475569)] transition group">
       <div className="flex items-start justify-between gap-3">
-        <div className="flex-1">
-          <div className="flex items-center gap-2 mb-2">
+        <div className="flex-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2 mb-2">
             <h3 className="text-[var(--ck-text,#f1f5f9)] font-medium">{indicator.metadata.name}</h3>
             <span
               className={`px-2 py-0.5 rounded text-xs font-medium ${getCategoryColor(
@@ -168,7 +168,8 @@ function IndicatorCard({ indicator, onAdd }: IndicatorCardProps) {
         </div>
         <button
           onClick={onAdd}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--ck-accent,#2563eb)] hover:bg-[var(--ck-accent-hover,#1d4ed8)] text-[var(--ck-accent-text,#ffffff)] rounded-[var(--ck-radius,0.5rem)] transition text-sm font-medium opacity-0 group-hover:opacity-100"
+          // Revealed on hover where there is one; always shown on touch screens.
+          className="flex shrink-0 items-center gap-1.5 px-3 py-1.5 bg-[var(--ck-accent,#2563eb)] hover:bg-[var(--ck-accent-hover,#1d4ed8)] text-[var(--ck-accent-text,#ffffff)] rounded-[var(--ck-radius,0.5rem)] transition text-sm font-medium opacity-0 group-hover:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-100"
         >
           <Plus size={16} />
           Add

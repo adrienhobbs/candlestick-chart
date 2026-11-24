@@ -47,13 +47,13 @@ export default function LineSettingsDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ck-overlay,rgba(0,0,0,0.5))]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ck-overlay,rgba(0,0,0,0.5))] p-4 sm:p-6">
       <div
-        className="w-full max-w-sm rounded-[var(--ck-radius,0.5rem)] bg-[var(--ck-surface,#1e293b)] shadow-xl"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-sm flex-col overflow-hidden rounded-[var(--ck-radius,0.5rem)] bg-[var(--ck-surface,#1e293b)] shadow-xl sm:max-h-[85vh]"
         style={{ fontFamily: 'var(--ck-font, inherit)' }}
       >
-        <div className="flex items-center justify-between border-b border-[var(--ck-border,#334155)] p-4">
-          <h2 className="text-lg font-semibold text-[var(--ck-text,#f1f5f9)]">{title}</h2>
+        <div className="flex items-center justify-between border-b border-[var(--ck-border,#334155)] p-3 sm:p-4">
+          <h2 className="text-base font-semibold text-[var(--ck-text,#f1f5f9)] sm:text-lg">{title}</h2>
           <button
             onClick={onClose}
             className="text-[var(--ck-text-muted,#94a3b8)] transition hover:text-[var(--ck-text,#f1f5f9)]"
@@ -62,7 +62,7 @@ export default function LineSettingsDialog({
           </button>
         </div>
 
-        <div className="space-y-4 p-4">
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3 sm:p-4">
           <div>
             <label className={LABEL_CLASS}>Label</label>
             <input
@@ -119,7 +119,7 @@ export default function LineSettingsDialog({
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-[var(--ck-border,#334155)] p-4">
+        <div className="flex items-center justify-end gap-2 border-t border-[var(--ck-border,#334155)] p-3 sm:p-4">
           <button
             onClick={onClose}
             className="px-4 py-2 text-[var(--ck-text-secondary,#cbd5e1)] transition hover:text-[var(--ck-text,#f1f5f9)]"
