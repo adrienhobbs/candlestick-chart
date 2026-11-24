@@ -9,6 +9,12 @@ Status legend: **▶ Next** · **◷ Deferred** · **○ Backlog**
 
 ---
 
+## ✅ Shipped (0.9.3)
+
+- **Axis label size.** `ChartTheme.fontSize?: number` sets the price and time axis labels and
+  the crosshair labels (lightweight-charts' `layout.fontSize`; omitted keeps the 12px
+  default). Smaller text also narrows the price axis, which matters on phones.
+
 ## ✅ Shipped (0.9.2)
 
 - **Indicator on/off toggle.** `IndicatorInstance.enabled?: boolean` (absent = enabled, so
